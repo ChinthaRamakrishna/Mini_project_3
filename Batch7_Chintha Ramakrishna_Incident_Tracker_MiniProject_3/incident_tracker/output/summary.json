@@ -1,0 +1,161 @@
+{
+  "generated": "2026-04-30 17:21:07",
+  "total": 12,
+  "by_severity": {
+    "critical": 5,
+    "high": 1,
+    "medium": 2,
+    "low": 4
+  },
+  "by_type": {
+    "NetworkIncident": 5,
+    "SecurityIncident": 4,
+    "AppIncident": 3
+  },
+  "incidents": [
+    {
+      "id": "INC001",
+      "title": "Database connection timeout on prod-db-01",
+      "type": "NetworkIncident",
+      "severity": "critical",
+      "assigned_team": "Database-Ops",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC001",
+        "jira": "MOCK-JIRA-INC001",
+        "azure": "MOCK-AZB-INC001"
+      }
+    },
+    {
+      "id": "INC004",
+      "title": "Network switch offline in DC rack B",
+      "type": "NetworkIncident",
+      "severity": "critical",
+      "assigned_team": "Network-Ops",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC004",
+        "jira": "MOCK-JIRA-INC004",
+        "azure": "MOCK-AZB-INC004"
+      }
+    },
+    {
+      "id": "INC005",
+      "title": "Ransomware signature detected on workstation",
+      "type": "SecurityIncident",
+      "severity": "critical",
+      "assigned_team": "Security-SOC",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC005",
+        "jira": "MOCK-JIRA-INC005",
+        "azure": "MOCK-AZB-INC005"
+      }
+    },
+    {
+      "id": "INC010",
+      "title": "Scheduled job failed \u2014 non-production env",
+      "type": "AppIncident",
+      "severity": "critical",
+      "assigned_team": "Data-Engineering",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC010",
+        "jira": "MOCK-JIRA-INC010",
+        "azure": "MOCK-AZB-INC010"
+      }
+    },
+    {
+      "id": "INC012",
+      "title": "DNS resolution intermittent on 10.2.0.0/16",
+      "type": "NetworkIncident",
+      "severity": "critical",
+      "assigned_team": "Network-Ops",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC012",
+        "jira": "MOCK-JIRA-INC012",
+        "azure": "MOCK-AZB-INC012"
+      }
+    },
+    {
+      "id": "INC006",
+      "title": "Payment gateway timeout \u2014 Stripe API 503",
+      "type": "AppIncident",
+      "severity": "high",
+      "assigned_team": "Payments-Team",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC006",
+        "jira": "MOCK-JIRA-INC006",
+        "azure": "MOCK-AZB-INC006"
+      }
+    },
+    {
+      "id": "INC007",
+      "title": "Intermittent packet loss on VLAN 30",
+      "type": "NetworkIncident",
+      "severity": "medium",
+      "assigned_team": "Network-Ops",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC007",
+        "jira": "MOCK-JIRA-INC007",
+        "azure": "MOCK-AZB-INC007"
+      }
+    },
+    {
+      "id": "INC009",
+      "title": "API response slow \u2014 P95 latency 4.2s",
+      "type": "NetworkIncident",
+      "severity": "medium",
+      "assigned_team": "App-Engineering",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC009",
+        "jira": "MOCK-JIRA-INC009",
+        "azure": "MOCK-AZB-INC009"
+      }
+    },
+    {
+      "id": "INC002",
+      "title": "Suspicious login attempts from unknown IP",
+      "type": "SecurityIncident",
+      "severity": "low",
+      "assigned_team": "Security-SOC",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC002",
+        "jira": "MOCK-JIRA-INC002",
+        "azure": "MOCK-AZB-INC002"
+      }
+    },
+    {
+      "id": "INC003",
+      "title": "Checkout service returning NullPointerException",
+      "type": "AppIncident",
+      "severity": "low",
+      "assigned_team": "App-Engineering",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC003",
+        "jira": "MOCK-JIRA-INC003",
+        "azure": "MOCK-AZB-INC003"
+      }
+    },
+    {
+      "id": "INC008",
+      "title": "Phishing email reported by 3 employees",
+      "type": "SecurityIncident",
+      "severity": "low",
+      "assigned_team": "Security-SOC",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC008",
+        "jira": "MOCK-JIRA-INC008",
+        "azure": "MOCK-AZB-INC008"
+      }
+    },
+    {
+      "id": "INC011",
+      "title": "Minor firewall rule misconfiguration found",
+      "type": "SecurityIncident",
+      "severity": "low",
+      "assigned_team": "Security-SOC",
+      "ticket_ids": {
+        "snow": "MOCK-SNOW-INC011",
+        "jira": "MOCK-JIRA-INC011",
+        "azure": "MOCK-AZB-INC011"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT Incident Triage Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0b0f1a;
+      --surface:   #111827;
+      --border:    #1f2937;
+      --text:      #e5e7eb;
+      --muted:     #6b7280;
+      --accent:    #38bdf8;
+      --critical:  #ef4444;
+      --high:      #f97316;
+      --medium:    #eab308;
+      --low:       #22c55e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .header h1 span { color: var(--accent); }
+    .header .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ── Summary cards ── */
+    .summary {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.5rem;
+      min-width: 130px;
+    }
+    .card .value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .card .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+
+    /* ── Badges ── */
+    .badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem;
+    }
+    .badge-type {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr {
+      background: var(--surface);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    th, td { padding: 0.85rem 1rem; text-align: left; }
+    th { border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(56,189,248,.04); }
+
+    .id-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .title-cell { font-size: 0.88rem; max-width: 280px; }
+    .desc-cell {
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sev-pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .type-cell { font-size: 0.8rem; white-space: nowrap; }
+    .ticket-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>IT Incident <span>Auto-Triage</span> Report</h1>
+    <div class="meta">
+      Generated: 2026-04-30 17:21:07<br/>
+      Total incidents: 12
+    </div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary">
+    <div class="card">
+      <div class="value">12</div>
+      <div class="label">Total</div>
+    </div>
+    <div class="card">
+      <div class="value" style="color:var(--critical);">5</div>
+      <div class="label">Critical</div>
+    </div>
+    <div class="card">
+      <div class="value" style="color:var(--high);">1</div>
+      <div class="label">High</div>
+    </div>
+    <div class="card">
+      <div class="value" style="color:var(--medium);">2</div>
+      <div class="label">Medium</div>
+    </div>
+    <div class="card">
+      <div class="value" style="color:var(--low);">4</div>
+      <div class="label">Low</div>
+    </div>
+  </div>
+
+  <!-- Severity badges -->
+  <div class="badges"><span class="badge" style="background:#ef4444;">Critical: 5</span> <span class="badge" style="background:#f97316;">High: 1</span> <span class="badge" style="background:#eab308;">Medium: 2</span> <span class="badge" style="background:#22c55e;">Low: 4</span></div>
+  <!-- Type badges -->
+  <div class="badges"><span class="badge badge-type">🌐 NetworkIncident: 5</span> <span class="badge badge-type">🔐 SecurityIncident: 4</span> <span class="badge badge-type">🖥 AppIncident: 3</span></div>
+
+  <!-- Main table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th>Severity</th>
+          <th>Team</th>
+          <th>Reporter</th>
+          <th>Timestamp</th>
+          <th>Tickets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="id-cell">INC001</td><td class="title-cell">Database connection timeout on prod-db-01</td><td class="desc-cell" title="Production database prod-db-01 at 10.0.1.45 is refusing TCP connections. Timeout after 30s. All downstream services are affected. Outage confirmed.">Production database prod-db-01 at 10.0.1.45 is refusing TCP connection…</td><td class="type-cell">🌐 NetworkIncident</td><td><span class="sev-pill" style="background:#ef4444;">critical</span></td><td style="font-size:0.8rem">Database-Ops</td><td style="font-size:0.78rem;color:var(--muted)">alice.chen@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T08:15</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC001
+JIRA: MOCK-JIRA-INC001
+AZURE: MOCK-AZB-INC001</td></tr>
+<tr><td class="id-cell">INC004</td><td class="title-cell">Network switch offline in DC rack B</td><td class="desc-cell" title="Core switch SW-B3 in datacenter rack B is completely offline. ICMP pings to 10.10.5.1 are failing. VLAN 20 and VLAN 30 segments are unreachable. Production outage in progress.">Core switch SW-B3 in datacenter rack B is completely offline. ICMP pin…</td><td class="type-cell">🌐 NetworkIncident</td><td><span class="sev-pill" style="background:#ef4444;">critical</span></td><td style="font-size:0.8rem">Network-Ops</td><td style="font-size:0.78rem;color:var(--muted)">dave.ops@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T10:10</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC004
+JIRA: MOCK-JIRA-INC004
+AZURE: MOCK-AZB-INC004</td></tr>
+<tr><td class="id-cell">INC005</td><td class="title-cell">Ransomware signature detected on workstation</td><td class="desc-cell" title="Endpoint protection flagged a ransomware binary (WannaCry variant) on workstation WS-HR-007. The file has been quarantined but lateral movement via SMB to 192.168.1.0/24 subnet is suspected.">Endpoint protection flagged a ransomware binary (WannaCry variant) on …</td><td class="type-cell">🔐 SecurityIncident</td><td><span class="sev-pill" style="background:#ef4444;">critical</span></td><td style="font-size:0.8rem">Security-SOC</td><td style="font-size:0.78rem;color:var(--muted)">eve.security@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T10:55</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC005
+JIRA: MOCK-JIRA-INC005
+AZURE: MOCK-AZB-INC005</td></tr>
+<tr><td class="id-cell">INC010</td><td class="title-cell">Scheduled job failed — non-production env</td><td class="desc-cell" title="Nightly ETL batch job failed on the staging environment with a generic error code JOB_EXIT_1. No impact to production. Logs suggest a missing configuration file for the test datasource.">Nightly ETL batch job failed on the staging environment with a generic…</td><td class="type-cell">🖥 AppIncident</td><td><span class="sev-pill" style="background:#ef4444;">critical</span></td><td style="font-size:0.8rem">Data-Engineering</td><td style="font-size:0.78rem;color:var(--muted)">judy.data@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T14:00</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC010
+JIRA: MOCK-JIRA-INC010
+AZURE: MOCK-AZB-INC010</td></tr>
+<tr><td class="id-cell">INC012</td><td class="title-cell">DNS resolution intermittent on 10.2.0.0/16</td><td class="desc-cell" title="Hosts on the 10.2.0.0/16 subnet are intermittently failing DNS lookups. The primary DNS resolver at 10.2.0.53 is responding slowly. Secondary resolver appears healthy. Issue is non-critical but degraded.">Hosts on the 10.2.0.0/16 subnet are intermittently failing DNS lookups…</td><td class="type-cell">🌐 NetworkIncident</td><td><span class="sev-pill" style="background:#ef4444;">critical</span></td><td style="font-size:0.8rem">Network-Ops</td><td style="font-size:0.78rem;color:var(--muted)">laura.infra@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T15:20</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC012
+JIRA: MOCK-JIRA-INC012
+AZURE: MOCK-AZB-INC012</td></tr>
+<tr><td class="id-cell">INC006</td><td class="title-cell">Payment gateway timeout — Stripe API 503</td><td class="desc-cell" title="Stripe integration endpoint returning HTTP-503 Service Unavailable since 10:40 UTC. Payment processing is failing for all users. Error code STRIPE_GATEWAY_TIMEOUT seen in logs.">Stripe integration endpoint returning HTTP-503 Service Unavailable sin…</td><td class="type-cell">🖥 AppIncident</td><td><span class="sev-pill" style="background:#f97316;">high</span></td><td style="font-size:0.8rem">Payments-Team</td><td style="font-size:0.78rem;color:var(--muted)">frank.dev@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T11:20</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC006
+JIRA: MOCK-JIRA-INC006
+AZURE: MOCK-AZB-INC006</td></tr>
+<tr><td class="id-cell">INC007</td><td class="title-cell">Intermittent packet loss on VLAN 30</td><td class="desc-cell" title="Users on VLAN 30 (10.30.0.0/16) reporting intermittent packet loss (~8%) over UDP streams. Issue is sporadic and may be related to a spanning-tree recalculation on the core switch.">Users on VLAN 30 (10.30.0.0/16) reporting intermittent packet loss (~8…</td><td class="type-cell">🌐 NetworkIncident</td><td><span class="sev-pill" style="background:#eab308;">medium</span></td><td style="font-size:0.8rem">Network-Ops</td><td style="font-size:0.78rem;color:var(--muted)">grace.noc@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T12:05</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC007
+JIRA: MOCK-JIRA-INC007
+AZURE: MOCK-AZB-INC007</td></tr>
+<tr><td class="id-cell">INC009</td><td class="title-cell">API response slow — P95 latency 4.2s</td><td class="desc-cell" title="The public REST API is experiencing degraded performance. P95 latency has risen to 4.2 seconds (SLA is 500ms). Slow queries detected in the ORM layer. No errors yet but warning thresholds breached.">The public REST API is experiencing degraded performance. P95 latency …</td><td class="type-cell">🌐 NetworkIncident</td><td><span class="sev-pill" style="background:#eab308;">medium</span></td><td style="font-size:0.8rem">App-Engineering</td><td style="font-size:0.78rem;color:var(--muted)">ivan.sre@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T13:30</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC009
+JIRA: MOCK-JIRA-INC009
+AZURE: MOCK-AZB-INC009</td></tr>
+<tr><td class="id-cell">INC002</td><td class="title-cell">Suspicious login attempts from unknown IP</td><td class="desc-cell" title="Multiple unauthorized brute-force login attempts detected originating from IP 185.220.101.42. Over 3,000 failed attempts in 10 minutes against the VPN gateway.">Multiple unauthorized brute-force login attempts detected originating …</td><td class="type-cell">🔐 SecurityIncident</td><td><span class="sev-pill" style="background:#22c55e;">low</span></td><td style="font-size:0.8rem">Security-SOC</td><td style="font-size:0.78rem;color:var(--muted)">bob.martin@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T09:02</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC002
+JIRA: MOCK-JIRA-INC002
+AZURE: MOCK-AZB-INC002</td></tr>
+<tr><td class="id-cell">INC003</td><td class="title-cell">Checkout service returning NullPointerException</td><td class="desc-cell" title="The checkout microservice is throwing a NullPointerException on every POST /orders request. Stack trace points to CartService.java line 214. HTTP-500 returned to clients.">The checkout microservice is throwing a NullPointerException on every …</td><td class="type-cell">🖥 AppIncident</td><td><span class="sev-pill" style="background:#22c55e;">low</span></td><td style="font-size:0.8rem">App-Engineering</td><td style="font-size:0.78rem;color:var(--muted)">carol.james@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T09:45</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC003
+JIRA: MOCK-JIRA-INC003
+AZURE: MOCK-AZB-INC003</td></tr>
+<tr><td class="id-cell">INC008</td><td class="title-cell">Phishing email reported by 3 employees</td><td class="desc-cell" title="Three employees have forwarded a suspicious phishing email purportedly from HR asking them to click a link and enter their credentials. Domain in link is flagged as malicious in threat intel feeds.">Three employees have forwarded a suspicious phishing email purportedly…</td><td class="type-cell">🔐 SecurityIncident</td><td><span class="sev-pill" style="background:#22c55e;">low</span></td><td style="font-size:0.8rem">Security-SOC</td><td style="font-size:0.78rem;color:var(--muted)">heidi.hr@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T12:50</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC008
+JIRA: MOCK-JIRA-INC008
+AZURE: MOCK-AZB-INC008</td></tr>
+<tr><td class="id-cell">INC011</td><td class="title-cell">Minor firewall rule misconfiguration found</td><td class="desc-cell" title="During a routine audit, a firewall rule was found that inadvertently allows outbound traffic on port 8080 from the DMZ. No active exploitation detected. Vulnerability is low risk but should be corrected.">During a routine audit, a firewall rule was found that inadvertently a…</td><td class="type-cell">🔐 SecurityIncident</td><td><span class="sev-pill" style="background:#22c55e;">low</span></td><td style="font-size:0.8rem">Security-SOC</td><td style="font-size:0.78rem;color:var(--muted)">ken.audit@corp.com</td><td style="font-size:0.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)">2024-06-10T14:45</td><td class="ticket-cell">SNOW: MOCK-SNOW-INC011
+JIRA: MOCK-JIRA-INC011
+AZURE: MOCK-AZB-INC011</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>IT Incident Auto-Triage &amp; Tracker · Python Training Project</footer>
+</body>
+</html>

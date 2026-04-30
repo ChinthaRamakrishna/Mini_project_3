@@ -1,0 +1,98 @@
+[
+  {
+    "id": "INC001",
+    "title": "Database connection timeout on prod-db-01",
+    "description": "Production database prod-db-01 at 10.0.1.45 is refusing TCP connections. Timeout after 30s. All downstream services are affected. Outage confirmed.",
+    "reported_by": "alice.chen@corp.com",
+    "timestamp": "2024-06-10T08:15:00Z",
+    "assigned_team": "Database-Ops"
+  },
+  {
+    "id": "INC002",
+    "title": "Suspicious login attempts from unknown IP",
+    "description": "Multiple unauthorized brute-force login attempts detected originating from IP 185.220.101.42. Over 3,000 failed attempts in 10 minutes against the VPN gateway.",
+    "reported_by": "bob.martin@corp.com",
+    "timestamp": "2024-06-10T09:02:00Z",
+    "assigned_team": "Security-SOC"
+  },
+  {
+    "id": "INC003",
+    "title": "Checkout service returning NullPointerException",
+    "description": "The checkout microservice is throwing a NullPointerException on every POST /orders request. Stack trace points to CartService.java line 214. HTTP-500 returned to clients.",
+    "reported_by": "carol.james@corp.com",
+    "timestamp": "2024-06-10T09:45:00Z",
+    "assigned_team": "App-Engineering"
+  },
+  {
+    "id": "INC004",
+    "title": "Network switch offline in DC rack B",
+    "description": "Core switch SW-B3 in datacenter rack B is completely offline. ICMP pings to 10.10.5.1 are failing. VLAN 20 and VLAN 30 segments are unreachable. Production outage in progress.",
+    "reported_by": "dave.ops@corp.com",
+    "timestamp": "2024-06-10T10:10:00Z",
+    "assigned_team": "Network-Ops"
+  },
+  {
+    "id": "INC005",
+    "title": "Ransomware signature detected on workstation",
+    "description": "Endpoint protection flagged a ransomware binary (WannaCry variant) on workstation WS-HR-007. The file has been quarantined but lateral movement via SMB to 192.168.1.0/24 subnet is suspected.",
+    "reported_by": "eve.security@corp.com",
+    "timestamp": "2024-06-10T10:55:00Z",
+    "assigned_team": "Security-SOC"
+  },
+  {
+    "id": "INC006",
+    "title": "Payment gateway timeout — Stripe API 503",
+    "description": "Stripe integration endpoint returning HTTP-503 Service Unavailable since 10:40 UTC. Payment processing is failing for all users. Error code STRIPE_GATEWAY_TIMEOUT seen in logs.",
+    "reported_by": "frank.dev@corp.com",
+    "timestamp": "2024-06-10T11:20:00Z",
+    "assigned_team": "Payments-Team"
+  },
+  {
+    "id": "INC007",
+    "title": "Intermittent packet loss on VLAN 30",
+    "description": "Users on VLAN 30 (10.30.0.0/16) reporting intermittent packet loss (~8%) over UDP streams. Issue is sporadic and may be related to a spanning-tree recalculation on the core switch.",
+    "reported_by": "grace.noc@corp.com",
+    "timestamp": "2024-06-10T12:05:00Z",
+    "assigned_team": "Network-Ops"
+  },
+  {
+    "id": "INC008",
+    "title": "Phishing email reported by 3 employees",
+    "description": "Three employees have forwarded a suspicious phishing email purportedly from HR asking them to click a link and enter their credentials. Domain in link is flagged as malicious in threat intel feeds.",
+    "reported_by": "heidi.hr@corp.com",
+    "timestamp": "2024-06-10T12:50:00Z",
+    "assigned_team": "Security-SOC"
+  },
+  {
+    "id": "INC009",
+    "title": "API response slow — P95 latency 4.2s",
+    "description": "The public REST API is experiencing degraded performance. P95 latency has risen to 4.2 seconds (SLA is 500ms). Slow queries detected in the ORM layer. No errors yet but warning thresholds breached.",
+    "reported_by": "ivan.sre@corp.com",
+    "timestamp": "2024-06-10T13:30:00Z",
+    "assigned_team": "App-Engineering"
+  },
+  {
+    "id": "INC010",
+    "title": "Scheduled job failed — non-production env",
+    "description": "Nightly ETL batch job failed on the staging environment with a generic error code JOB_EXIT_1. No impact to production. Logs suggest a missing configuration file for the test datasource.",
+    "reported_by": "judy.data@corp.com",
+    "timestamp": "2024-06-10T14:00:00Z",
+    "assigned_team": "Data-Engineering"
+  },
+  {
+    "id": "INC011",
+    "title": "Minor firewall rule misconfiguration found",
+    "description": "During a routine audit, a firewall rule was found that inadvertently allows outbound traffic on port 8080 from the DMZ. No active exploitation detected. Vulnerability is low risk but should be corrected.",
+    "reported_by": "ken.audit@corp.com",
+    "timestamp": "2024-06-10T14:45:00Z",
+    "assigned_team": "Security-SOC"
+  },
+  {
+    "id": "INC012",
+    "title": "DNS resolution intermittent on 10.2.0.0/16",
+    "description": "Hosts on the 10.2.0.0/16 subnet are intermittently failing DNS lookups. The primary DNS resolver at 10.2.0.53 is responding slowly. Secondary resolver appears healthy. Issue is non-critical but degraded.",
+    "reported_by": "laura.infra@corp.com",
+    "timestamp": "2024-06-10T15:20:00Z",
+    "assigned_team": "Network-Ops"
+  }
+]
